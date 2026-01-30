@@ -1,0 +1,152 @@
+
+# 1. Saludo con nombre
+nombre = input("Ingresa mi nombre: ")
+print(f"¡Hola {nombre}!")
+
+print("\n---")
+
+# 2. Índice de Masa Corporal
+peso = float(input("Ingresa mi peso en kg: "))
+estatura = float(input("Ingresa tu estatura en metros: "))
+imc = peso / (estatura ** 2)
+print(f"Tu índice de masa corporal es {imc:.2f}")
+
+print("\n---")
+
+# 3. Nombre en diferentes formatos
+nombre_completo = input("Ingresa mi nombre completo: ")
+print(nombre_completo.lower())
+print(nombre_completo.upper())
+print(nombre_completo.title())
+
+print("\n---")
+
+# 4. Frase invertida
+frase = input("Ingresa una frase: ")
+print(frase[::-1])
+
+print("\n---")
+
+# 5. Verificación de contraseña
+contrasena_guardada = "contrasena"
+contrasena_usuario = input("Ingresa la contraseña: ")
+if contrasena_usuario.lower() == contrasena_guardada.lower():
+    print("Contraseña correcta")
+else:
+    print("Contraseña incorrecta")
+
+print("\n---")
+
+# 6. Tributación
+edad = int(input("Ingresa tu edad: "))
+ingresos = float(input("Ingresa mis ingresos mensuales: "))
+if edad > 16 and ingresos >= 1000:
+    print("Debe tributar")
+else:
+    print("No debe tributar")
+
+print("\n---")
+
+# 7. Grupo A o B
+nombre = input("Ingresa tu nombre: ")
+sexo = input("Ingresa tu sexo (M/F): ").upper()
+if (sexo == "F" and nombre[0].upper() < "M") or (sexo == "M" and nombre[0].upper() > "N"):
+    print("Grupo A")
+else:
+    print("Grupo B")
+
+print("\n---")
+
+# 8. Números impares
+n = int(input("Ingresa un número entero positivo: "))
+impares = [str(i) for i in range(1, n + 1) if i % 2 != 0]
+print(", ".join(impares))
+
+print("\n---")
+
+# 9. Inversión
+capital = float(input("Cantidad a invertir: "))
+interes = float(input("Interés anual (%): "))
+anos = int(input("Número de años: "))
+for i in range(1, anos + 1):
+    capital *= (1 + interes / 100)
+    print(f"Año {i}: capital = {capital:.2f}")
+
+print("\n---")
+
+# 10. Asignaturas
+asignaturas = ["Matemáticas", "Física", "Química", "Historia", "Lengua"]
+for a in asignaturas:
+    print(f"Yo estudio {a}")
+
+print("\n---")
+
+# 11. Asignaturas a repetir
+asignaturas = ["Matemáticas", "Física", "Química", "Historia", "Lengua"]
+aprobadas = []
+for a in asignaturas:
+    nota = float(input(f"Nota en {a}: "))
+    if nota >= 7:
+        aprobadas.append(a)
+for a in aprobadas:
+    asignaturas.remove(a)
+print("Asignaturas a repetir:", asignaturas)
+
+print("\n---")
+
+# 12. Mayor y menor precio
+precios = [50, 75, 46, 22, 80, 65, 8]
+print("Precio menor:", min(precios))
+print("Precio mayor:", max(precios))
+
+print("\n---")
+
+# 13. Formato de fecha
+fecha = input("Ingresa una fecha (dd/mm/aaaa): ")
+dia, mes, ano = fecha.split("/")
+meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+print(f"{dia} de {meses[int(mes)-1]} de {ano}")
+
+print("\n---")
+
+# 14. Diccionario de persona
+persona = {}
+persona["nombre"] = input("Nombre: ")
+print(persona)
+persona["edad"] = input("Edad: ")
+print(persona)
+persona["sexo"] = input("Sexo: ")
+print(persona)
+persona["telefono"] = input("Teléfono: ")
+print(persona)
+
+print("\n---")
+
+# 15. Función factura con IVA
+def total_factura(cantidad, iva=21):
+    return cantidad * (1 + iva / 100)
+
+print(total_factura(100))
+print(total_factura(100, 12))
+
+print("\n---")
+
+# 16. Cuadrados de una lista
+def cuadrados(lista):
+    return [x ** 2 for x in lista]
+
+print(cuadrados([1, 2, 3, 4, 5]))
+
+print("\n---")
+
+# 17. MCD y MCM
+import math
+
+def mcd(a, b):
+    return math.gcd(a, b)
+
+def mcm(a, b):
+    return abs(a * b) // mcd(a, b)
+
+print("MCD:", mcd(12, 18))
+print("MCM:", mcm(12, 18))
